@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ford Scavenger Hunt</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans for clean automotive corporate feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti for celebratory success state -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        ford: {
+                            blue: '#003478',
+                            dark: '#001F4D',
+                            light: '#1351A8',
+                            accent: '#2A7DE1',
+                            silver: '#E5E9F0',
+                            chrome: '#B8C2CC'
+                        }
+                    },
+                    boxShadow: {
+                        'ford-card': '0 20px 40px -15px rgba(0, 31, 77, 0.25), 0 0 1px 1px rgba(255, 255, 255, 0.6) inset',
+                        'ford-btn': '0 8px 20px -4px rgba(0, 52, 120, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-100 via-blue-50 to-slate-200 text-slate-800 flex flex-col justify-between antialiased selection:bg-[#003478] selection:text-white">
+
+    <!-- Top Automotive Metallic Header Bar -->
+    <header class="w-full bg-gradient-to-r from-[#001F4D] via-[#003478] to-[#00285E] text-white shadow-lg border-b-2 border-slate-300/40 relative overflow-hidden">
+        <!-- Subtle metallic sheen overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-white/10 to-transparent pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between relative z-10">
+            <div class="flex items-center space-x-3">
+                <!-- Classic Blue Oval Emblem Representation -->
+                <div class="w-16 h-8 rounded-full bg-gradient-to-b from-[#1351A8] to-[#002255] border-2 border-slate-200 shadow-inner flex items-center justify-center">
+                    <span class="font-display italic font-extrabold text-white tracking-wider text-sm drop-shadow">FORD</span>
+                </div>
+                <div class="h-6 w-[1px] bg-white/25 hidden sm:block"></div>
+                <span class="font-display font-bold tracking-wide text-sm sm:text-base text-blue-100 uppercase">Ford Scavenger Hunt</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Scavenger Hunt Container -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-lg bg-white/95 backdrop-blur-md rounded-3xl shadow-ford-card border border-slate-200/80 overflow-hidden transition-all duration-300">
+            
+            <!-- Card Top Chrome Accent Strip -->
+            <div class="h-2 w-full bg-gradient-to-r from-[#001F4D] via-[#2A7DE1] to-[#003478]"></div>
+
+            <div class="p-6 sm:p-10">
+                <!-- Title & Subtitle -->
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center justify-center px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#003478] text-xs font-bold uppercase tracking-widest mb-3">
+                        Ford Scavenger Hunt
+                    </div>
+                    <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-[#003478] tracking-tight">
+                        Ford Scavenger Hunt
+                    </h1>
+                    <p class="text-slate-500 text-sm sm:text-base mt-2">
+                        Explore the building and enter the exact count below to unlock your next clue.
+                    </p>
+                </div>
+
+                <!-- Question Box -->
+                <div id="challengeSection">
+                    <div class="bg-gradient-to-b from-slate-50 to-blue-50/60 border border-blue-100 rounded-2xl p-6 mb-6 shadow-inner relative">
+                        <div class="flex items-start space-x-3.5">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-[#003478] text-white flex items-center justify-center shadow-md mt-0.5">
+                                <!-- Exit Sign / Search Icon -->
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                                </svg>
+                            </div>
+                            <div>
+                                <span class="text-xs font-semibold uppercase tracking-wider text-blue-700/80 block mb-1">Current Clue</span>
+                                <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+                                    How many green exit signs are on the 2nd floor?
+                                </h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Answer Form -->
+                    <form id="answerForm" class="space-y-4" novalidate>
+                        <div>
+                            <label for="answerInput" class="block text-sm font-semibold text-slate-700 mb-2">
+                                Your Answer
+                            </label>
+                            <div class="relative">
+                                <input 
+                                    type="number" 
+                                    inputmode="numeric"
+                                    pattern="[0-9]*"
+                                    id="answerInput" 
+                                    placeholder="Enter total number..." 
+                                    autocomplete="off"
+                                    required
+                                    class="w-full px-4 py-3.5 text-lg font-semibold text-slate-900 bg-white border-2 border-slate-300 rounded-xl focus:outline-none focus:border-[#003478] focus:ring-4 focus:ring-blue-500/15 transition-all disabled:bg-slate-100 disabled:text-slate-400 disabled:border-slate-200 disabled:cursor-not-allowed"
+                                >
+                                <div id="lockIcon" class="hidden absolute right-4 top-1/2 -translate-y-1/2 text-red-500">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Feedback / Cooldown Alert Box -->
+                        <div id="feedbackBox" class="hidden rounded-xl p-4 text-sm font-medium border transition-all duration-200">
+                            <div class="flex items-start space-x-3">
+                                <svg id="feedbackIcon" class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <div class="flex-1">
+                                    <p id="feedbackMessage" class="leading-relaxed"></p>
+                                    <!-- Progress bar for 60s lockout -->
+                                    <div id="cooldownBarWrapper" class="hidden mt-3 w-full bg-red-200/70 rounded-full h-1.5 overflow-hidden">
+                                        <div id="cooldownBar" class="bg-red-600 h-1.5 rounded-full transition-all duration-500" style="width: 100%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button 
+                            type="submit" 
+                            id="submitBtn"
+                            class="w-full py-3.5 px-6 rounded-xl font-display font-bold text-base sm:text-lg text-white bg-gradient-to-r from-[#003478] to-[#1351A8] hover:from-[#00285E] hover:to-[#003478] active:scale-[0.99] shadow-ford-btn transition-all duration-200 flex items-center justify-center space-x-2 disabled:from-slate-400 disabled:to-slate-500 disabled:shadow-none disabled:cursor-not-allowed disabled:active:scale-100"
+                        >
+                            <span id="submitBtnText">Submit Answer</span>
+                            <svg id="submitBtnArrow" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Celebratory Success State (Hidden until solved) -->
+                <div id="successSection" class="hidden text-center py-4 space-y-6">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 text-white flex items-center justify-center shadow-lg ring-8 ring-emerald-50">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider">
+                            Answer Verified: 35
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#003478]">
+                            Spot On! Stage Complete!
+                        </h2>
+                        <p class="text-slate-600 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+                            Correct! There are 35 green exit signs on the 2nd floor. Great job!
+                        </p>
+                    </div>
+
+                    <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-5 text-left">
+                        <div class="flex items-center space-x-2 text-[#003478] font-display font-bold text-sm uppercase tracking-wider mb-1.5">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+                            </svg>
+                            <span>Next Objective Unlocked</span>
+                        </div>
+                        <p class="text-slate-700 text-sm leading-relaxed">
+                            Show this screen to your event coordinator or head to the main atrium lobby display to claim your checkpoint stamp!
+                        </p>
+                    </div>
+
+                    <button 
+                        type="button" 
+                        id="resetDemoBtn"
+                        class="text-xs font-medium text-slate-400 hover:text-[#003478] underline underline-offset-4 transition-colors"
+                    >
+                        Reset Activity
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Reopen Welcome Message Link -->
+            <div class="pb-6 text-center">
+                <button
+                    type="button"
+                    id="reopenModalBtn"
+                    class="text-xs font-semibold text-[#003478]/80 hover:text-[#003478] underline underline-offset-4 transition-colors"
+                >
+                    View welcome message again
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-4 px-4 text-center text-xs text-slate-500">
+        <p>&copy; Ford Scavenger Hunt &bull; Built Ford Tough</p>
+    </footer>
+
+    <!-- Initial Welcome Pop-up Modal -->
+    <div id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm transition-opacity duration-300">
+        <div id="modalCard" class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden transform transition-all duration-300 scale-100 relative">
+            <!-- Top-right Close X Button -->
+            <button
+                type="button"
+                id="closeModalXBtn"
+                aria-label="Close welcome message"
+                class="absolute top-3.5 right-3.5 z-20 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white font-bold flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-white/60"
+            >
+                &times;
+            </button>
+
+            <!-- Modal Header Banner -->
+            <div class="bg-gradient-to-br from-[#001F4D] via-[#003478] to-[#1351A8] p-7 text-center relative overflow-hidden">
+                <!-- Decorative circular rings -->
+                <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full border border-white/10 pointer-events-none"></div>
+                <div class="absolute -bottom-16 -left-12 w-44 h-44 rounded-full border border-white/10 pointer-events-none"></div>
+
+                <!-- Celebratory Ford-themed Badge -->
+                <div class="relative mx-auto w-20 h-20 rounded-full bg-white/15 p-1.5 backdrop-blur-md border border-white/30 shadow-lg mb-4 flex items-center justify-center">
+                    <div class="w-full h-full rounded-full bg-gradient-to-b from-white to-slate-100 flex items-center justify-center shadow-inner">
+                        <svg class="w-10 h-10 text-[#003478]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="inline-block px-3 py-0.5 rounded-full bg-blue-400/20 border border-blue-200/30 text-blue-100 text-xs font-bold uppercase tracking-widest">
+                    Code Scanned Successfully
+                </div>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-8 text-center">
+                <h2 id="modalTitle" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug mb-2">
+                    Congrats on finding the code!
+                </h2>
+                <p class="text-slate-600 font-medium text-base mb-6">
+                    Here is the next part of the activity.
+                </p>
+                <button 
+                    type="button" 
+                    id="closeModalBtn"
+                    class="w-full py-3.5 px-6 rounded-xl font-display font-bold text-base text-white bg-gradient-to-r from-[#003478] to-[#1351A8] hover:from-[#00285E] hover:to-[#003478] active:scale-[0.98] shadow-ford-btn transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-blue-500/30"
+                >
+                    Continue
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // Configuration Constants
+            const CORRECT_ANSWER = '35';
+            const COOLDOWN_SECONDS = 60;
+            const STORAGE_LOCKOUT_KEY = 'ford_scavenger_lockout_until';
+            const STORAGE_SOLVED_KEY = 'ford_scavenger_solved';
+            const WINDOW_NAME_PREFIX = 'FORD_HUNT_STATE:';
+
+            // DOM Elements
+            const welcomeModal = document.getElementById('welcomeModal');
+            const modalCard = document.getElementById('modalCard');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const closeModalXBtn = document.getElementById('closeModalXBtn');
+            const reopenModalBtn = document.getElementById('reopenModalBtn');
+
+            const challengeSection = document.getElementById('challengeSection');
+            const successSection = document.getElementById('successSection');
+
+            const answerForm = document.getElementById('answerForm');
+            const answerInput = document.getElementById('answerInput');
+            const lockIcon = document.getElementById('lockIcon');
+            const submitBtn = document.getElementById('submitBtn');
+            const submitBtnText = document.getElementById('submitBtnText');
+            const submitBtnArrow = document.getElementById('submitBtnArrow');
+
+            const feedbackBox = document.getElementById('feedbackBox');
+            const feedbackMessage = document.getElementById('feedbackMessage');
+            const cooldownBarWrapper = document.getElementById('cooldownBarWrapper');
+            const cooldownBar = document.getElementById('cooldownBar');
+            const resetDemoBtn = document.getElementById('resetDemoBtn');
+
+            let cooldownInterval = null;
+
+            /**
+             * Multi-layer persistent storage helper:
+             * Writes/reads across localStorage, sessionStorage, document.cookie, and window.name
+             * so refreshes, closed tabs, and sandboxed/incognito frames preserve exact timestamps.
+             */
+            const PersistentStore = {
+                set(key, value) {
+                    const strVal = String(value);
+                    try {
+                        localStorage.setItem(key, strVal);
+                    } catch (e) {}
+                    try {
+                        sessionStorage.setItem(key, strVal);
+                    } catch (e) {}
+                    try {
+                        const maxAge = 60 * 60 * 24; // 24 hours
+                        document.cookie = `${encodeURIComponent(key)}=${encodeURIComponent(strVal)}; max-age=${maxAge}; path=/; SameSite=Lax`;
+                    } catch (e) {}
+                    try {
+                        const stateObj = this._readWindowName();
+                        stateObj[key] = strVal;
+                        window.name = WINDOW_NAME_PREFIX + JSON.stringify(stateObj);
+                    } catch (e) {}
+                },
+
+                get(key) {
+                    const candidates = [];
+
+                    try {
+                        const ls = localStorage.getItem(key);
+                        if (ls !== null) candidates.push(ls);
+                    } catch (e) {}
+
+                    try {
+                        const ss = sessionStorage.getItem(key);
+                        if (ss !== null) candidates.push(ss);
+                    } catch (e) {}
+
+                    try {
+                        const cookieMatch = document.cookie
+                            .split('; ')
+                            .find((row) => row.startsWith(encodeURIComponent(key) + '='));
+                        if (cookieMatch) {
+                            candidates.push(decodeURIComponent(cookieMatch.split('=')[1]));
+                        }
+                    } catch (e) {}
+
+                    try {
+                        const stateObj = this._readWindowName();
+                        if (stateObj[key] !== undefined) {
+                            candidates.push(String(stateObj[key]));
+                        }
+                    } catch (e) {}
+
+                    if (candidates.length === 0) return null;
+
+                    // If numeric timestamp, pick the highest valid future timestamp across layers
+                    if (key === STORAGE_LOCKOUT_KEY) {
+                        const numericTimestamps = candidates
+                            .map((v) => Number(v))
+                            .filter((n) => Number.isFinite(n) && n > 0);
+                        if (numericTimestamps.length === 0) return null;
+                        const maxTs = Math.max(...numericTimestamps);
+                        // Re-sync across all layers in case one was cleared
+                        if (maxTs > Date.now()) {
+                            this.set(key, maxTs);
+                        }
+                        return String(maxTs);
+                    }
+
+                    return candidates[0];
+                },
+
+                remove(key) {
+                    try {
+                        localStorage.removeItem(key);
+                    } catch (e) {}
+                    try {
+                        sessionStorage.removeItem(key);
+                    } catch (e) {}
+                    try {
+                        document.cookie = `${encodeURIComponent(key)}=; max-age=0; path=/; SameSite=Lax`;
+                    } catch (e) {}
+                    try {
+                        const stateObj = this._readWindowName();
+                        delete stateObj[key];
+                        window.name = WINDOW_NAME_PREFIX + JSON.stringify(stateObj);
+                    } catch (e) {}
+                },
+
+                _readWindowName() {
+                    try {
+                        if (typeof window.name === 'string' && window.name.startsWith(WINDOW_NAME_PREFIX)) {
+                            return JSON.parse(window.name.slice(WINDOW_NAME_PREFIX.length)) || {};
+                        }
+                    } catch (e) {}
+                    return {};
+                }
+            };
+
+            /**
+             * Opens the welcome pop-up modal
+             */
+            function openWelcomeModal() {
+                welcomeModal.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    welcomeModal.classList.remove('opacity-0');
+                    modalCard.classList.remove('scale-95');
+                });
+            }
+
+            /**
+             * Dismisses the initial welcome pop-up modal smoothly
+             */
+            function closeWelcomeModal() {
+                welcomeModal.classList.add('opacity-0');
+                modalCard.classList.add('scale-95');
+                setTimeout(() => {
+                    welcomeModal.classList.add('hidden');
+                    // Focus input automatically if not locked out or already solved
+                    if (!answerInput.disabled && !challengeSection.classList.contains('hidden')) {
+                        answerInput.focus();
+                    }
+                }, 250);
+            }
+
+            /**
+             * Formats remaining seconds into MM:SS (e.g., 01:00, 00:59)
+             */
+            function formatTime(totalSeconds) {
+                const mins = Math.floor(totalSeconds / 60);
+                const secs = totalSeconds % 60;
+                return `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            }
+
+            /**
+             * Displays a validation or lockout message in the feedback box
+             */
+            function showFeedback(message, type = 'error', showProgress = false) {
+                feedbackBox.classList.remove('hidden', 'bg-red-50', 'border-red-200', 'text-red-800', 'bg-amber-50', 'border-amber-200', 'text-amber-800');
+                
+                if (type === 'warning') {
+                    feedbackBox.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-800');
+                } else {
+                    feedbackBox.classList.add('bg-red-50', 'border-red-200', 'text-red-800');
+                }
+
+                feedbackMessage.textContent = message;
+
+                if (showProgress) {
+                    cooldownBarWrapper.classList.remove('hidden');
+                } else {
+                    cooldownBarWrapper.classList.add('hidden');
+                }
+            }
+
+            /**
+             * Hides the feedback box
+             */
+            function hideFeedback() {
+                feedbackBox.classList.add('hidden');
+                cooldownBarWrapper.classList.add('hidden');
+            }
+
+            /**
+             * Locks the input and button and runs a live countdown from the persisted end timestamp
+             */
+            function startLockout(lockoutUntilTimestamp) {
+                if (cooldownInterval) {
+                    clearInterval(cooldownInterval);
+                }
+
+                answerInput.disabled = true;
+                submitBtn.disabled = true;
+                lockIcon.classList.remove('hidden');
+                submitBtnArrow.classList.add('hidden');
+
+                const updateTimer = () => {
+                    const now = Date.now();
+                    const remainingMs = lockoutUntilTimestamp - now;
+
+                    if (remainingMs <= 0) {
+                        // Lockout expired
+                        clearInterval(cooldownInterval);
+                        cooldownInterval = null;
+                        PersistentStore.remove(STORAGE_LOCKOUT_KEY);
+                        endLockout();
+                        return;
+                    }
+
+                    const remainingSeconds = Math.ceil(remainingMs / 1000);
+                    const formatted = formatTime(remainingSeconds);
+                    const progressPercent = Math.max(0, Math.min(100, (remainingMs / (COOLDOWN_SECONDS * 1000)) * 100));
+
+                    submitBtnText.textContent = `Locked (${formatted})`;
+                    cooldownBar.style.width = `${progressPercent}%`;
+                    showFeedback(
+                        `Incorrect answer! Please wait 1 minute before trying again. (${formatted})`,
+                        'error',
+                        true
+                    );
+                };
+
+                // Run immediately so there is zero UI flicker or reset on refresh
+                updateTimer();
+                cooldownInterval = setInterval(updateTimer, 250);
+            }
+
+            /**
+             * Re-enables controls once the 1-minute cooldown finishes
+             */
+            function endLockout() {
+                answerInput.disabled = false;
+                submitBtn.disabled = false;
+                lockIcon.classList.add('hidden');
+                submitBtnArrow.classList.remove('hidden');
+                submitBtnText.textContent = 'Submit Answer';
+                answerInput.value = '';
+                hideFeedback();
+                if (welcomeModal.classList.contains('hidden')) {
+                    answerInput.focus();
+                }
+            }
+
+            /**
+             * Triggers the celebratory success state and confetti
+             */
+            function triggerSuccess(animateConfetti = true) {
+                PersistentStore.set(STORAGE_SOLVED_KEY, 'true');
+                PersistentStore.remove(STORAGE_LOCKOUT_KEY);
+
+                challengeSection.classList.add('hidden');
+                successSection.classList.remove('hidden');
+
+                if (animateConfetti && typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 90,
+                        spread: 75,
+                        origin: { y: 0.6 },
+                        colors: ['#003478', '#2A7DE1', '#FFFFFF', '#10B981']
+                    });
+                }
+            }
+
+            /**
+             * Checks persisted state (solved status or active cooldown) and applies it immediately
+             */
+            function syncPersistedState() {
+                if (PersistentStore.get(STORAGE_SOLVED_KEY) === 'true') {
+                    triggerSuccess(false);
+                    return;
+                }
+
+                const savedLockout = Number(PersistentStore.get(STORAGE_LOCKOUT_KEY) || 0);
+                if (savedLockout > Date.now()) {
+                    startLockout(savedLockout);
+                } else {
+                    PersistentStore.remove(STORAGE_LOCKOUT_KEY);
+                }
+            }
+
+            /**
+             * Handles form submission and answer verification
+             */
+            function handleFormSubmit(event) {
+                event.preventDefault();
+
+                // Check if currently locked out across any storage layer
+                const savedLockout = Number(PersistentStore.get(STORAGE_LOCKOUT_KEY) || 0);
+                if (savedLockout > Date.now()) {
+                    startLockout(savedLockout);
+                    return;
+                }
+
+                const userAnswer = answerInput.value.trim();
+
+                if (!userAnswer) {
+                    showFeedback('Please enter a number before submitting.', 'warning', false);
+                    answerInput.focus();
+                    return;
+                }
+
+                if (userAnswer === CORRECT_ANSWER) {
+                    triggerSuccess(true);
+                } else {
+                    // Incorrect answer: enforce persistent 60-second cooldown
+                    const lockoutUntil = Date.now() + COOLDOWN_SECONDS * 1000;
+                    PersistentStore.set(STORAGE_LOCKOUT_KEY, lockoutUntil);
+                    startLockout(lockoutUntil);
+                }
+            }
+
+            /**
+             * Initializes state and listeners
+             */
+            function initApp() {
+                // Bind modal open/close events
+                closeModalBtn.addEventListener('click', closeWelcomeModal);
+                closeModalXBtn.addEventListener('click', closeWelcomeModal);
+                reopenModalBtn.addEventListener('click', openWelcomeModal);
+
+                welcomeModal.addEventListener('click', (e) => {
+                    if (e.target === welcomeModal) {
+                        closeWelcomeModal();
+                    }
+                });
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && !welcomeModal.classList.contains('hidden')) {
+                        closeWelcomeModal();
+                    }
+                });
+
+                // Bind form submission
+                answerForm.addEventListener('submit', handleFormSubmit);
+
+                // Optional reset handler for re-running the activity
+                resetDemoBtn.addEventListener('click', () => {
+                    PersistentStore.remove(STORAGE_SOLVED_KEY);
+                    PersistentStore.remove(STORAGE_LOCKOUT_KEY);
+                    successSection.classList.add('hidden');
+                    challengeSection.classList.remove('hidden');
+                    endLockout();
+                });
+
+                // Immediately sync state on initial execution
+                syncPersistedState();
+            }
+
+            // Execute immediately (script is at the end of body), plus on DOMContentLoaded and pageshow (bfcache)
+            initApp();
+            document.addEventListener('DOMContentLoaded', syncPersistedState);
+            window.addEventListener('pageshow', syncPersistedState);
+        })();
+    </script>
+</body>
+</html>
